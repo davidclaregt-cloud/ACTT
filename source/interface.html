@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Office availability</title>
+<style>
+:root{color-scheme:light;--ink:#162f34;--muted:#50656a;--line:#d4dedc;--teal:#085c55;--paper:#f4f7f5;--green:#47bd88;--yellow:#f0c342;--red:#ef7b71;--blue:#75a9df;font-family:"Inter","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #0a868a;outline-offset:3px}button{color:inherit}button:disabled{opacity:.46;cursor:default}
+.shell{max-width:1780px;margin:auto;padding:0 clamp(16px,3vw,55px)}header{background:#132f33;color:#fff}.headerbar{min-height:69px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand,.actions,.heading,.planhead,.switch,.floorinfo,.controls,.fileline,.topline,.panelname,.mapfoot,.directoryhead,.datebox{display:flex;align-items:center}.brand{gap:13px}.brand h1{margin:0;color:white;font-size:clamp(21px,2.5vw,34px);line-height:1.1;letter-spacing:-.045em;font-weight:650}.brand>svg{flex:none}.actions,.controls{gap:8px}.btn,.iconbtn{border:1px solid var(--line);background:white;border-radius:7px;min-height:36px;padding:7px 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:13px}.actions .btn{min-height:38px}.subtle{background:transparent;color:#edf9f5;border-color:#526f70}.primary{background:#c0f0d3;color:#123e32;border-color:#c0f0d3}.btn:hover,.iconbtn:hover{filter:brightness(.96)}.ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;flex-shrink:0}.heading{padding:13px 0;justify-content:space-between;gap:12px}.fileline{gap:8px;color:var(--muted);font-size:13px}.fileline .divider{color:#9eadaa}.datebox{gap:8px;flex-wrap:wrap;font-size:12px;font-weight:650}.datebox input{border:1px solid var(--line);padding:7px 9px;border-radius:6px;color:var(--ink);background:white;font-size:14px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;gap:5px 8px;border:1px solid var(--line);border-left:5px solid var(--fill);border-radius:8px;background:#fff;text-align:left;padding:13px 16px}.stat strong{font-size:14px;font-weight:650}.stat b{grid-column:2;grid-row:1 / 3;font-size:28px;letter-spacing:-.05em;line-height:1;font-weight:650;font-variant-numeric:tabular-nums}.stat small{font-size:12px;color:var(--muted)}.stat[aria-pressed=true]{background:var(--tint);border-color:var(--edge);box-shadow:0 0 0 1px var(--edge)}.green{--fill:var(--green);--edge:#247451;--tint:#edf8f1}.yellow{--fill:var(--yellow);--edge:#896900;--tint:#fff8e0}.red{--fill:var(--red);--edge:#a3473e;--tint:#fff1ef}.blue{--fill:var(--blue);--edge:#3b6794;--tint:#eef5ff}.none{--fill:#dae1df;--edge:#647571;--tint:#f1f4f3}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,24%);gap:15px;align-items:stretch}.panel{background:white;border:1px solid var(--line);border-radius:11px;overflow:hidden;min-width:0;box-shadow:0 3px 10px #153c2e04}.planhead{padding:12px 16px;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}.panelname{gap:8px;font-size:15px;font-weight:640}.floorinfo{gap:14px}.switch{background:#edf2f0;padding:3px;border-radius:7px;gap:3px}.switch button{border:0;padding:5px 11px;background:transparent;border-radius:5px;font-size:13px;color:var(--muted);font-weight:600}.switch button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #163c3026}.controls{gap:3px}.controls .iconbtn{min-width:30px;min-height:29px;padding:3px 7px}.controls output{font-size:11px;color:var(--muted);width:36px;text-align:center}.viewport{height:clamp(370px,calc(100vh - 384px),760px);min-height:345px;overflow:auto;background:#fcfdfb;scrollbar-color:#b9cbc4 #f2f6f3}.stage{height:100%;width:100%;display:grid;place-items:center}.plan{display:block;width:100%;height:100%;min-height:0}.room polygon{fill:var(--fill);fill-opacity:.50;mix-blend-mode:multiply;cursor:pointer;stroke:transparent;stroke-width:1.5}.room.none polygon{fill-opacity:0}.room text{fill:#13282b;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:2.6;stroke-linejoin:round;font:650 9.4px "Segoe UI",Arial,sans-serif}.room:hover polygon,.room:focus polygon{stroke:#2f6359;stroke-width:2}.room.selected polygon{stroke:#183f39;stroke-width:3;stroke-dasharray:6 3}.room.dim polygon{fill-opacity:.075}.room.dim text{opacity:.34}.common{fill:#44575a;paint-order:stroke;stroke:#fff;stroke-width:2.8;stroke-linejoin:round;font:italic 10px "Segoe UI",sans-serif;pointer-events:none}.mapfoot{min-height:43px;padding:9px 16px;justify-content:space-between;border-top:1px solid var(--line);font-size:12px;color:var(--muted);gap:10px}.mapfoot strong{color:var(--ink)}.linkbtn{border:0;background:transparent;padding:3px;color:var(--teal);font-size:12px;font-weight:650;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.directory{display:flex;flex-direction:column}.directoryhead{padding:15px 16px 10px;justify-content:space-between;gap:8px}.directoryhead h2{margin:0;font-size:17px;letter-spacing:-.035em}.directoryhead small{font-size:11px;font-weight:650;color:var(--muted)}.search{margin:0 15px 12px;display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;padding:0 9px;gap:7px;color:var(--muted);background:#fafcfb}.search input{width:100%;border:0;background:transparent;color:var(--ink);padding:8px 1px;font-size:13px}.listcols,.office{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}.listcols{padding:7px 16px;background:#f4f7f5;color:var(--muted);font-size:11px;border-block:1px solid var(--line);font-weight:600}.list{flex:1;min-height:0;overflow:auto;height:0;scrollbar-color:#b9cbc4 #f4f7f5}.office{width:100%;border:0;border-bottom:1px solid #e9eeeb;background:white;padding:9px 16px;text-align:left;min-height:44px}.office:hover,.office[aria-current=true]{background:#eef6f1}.office[aria-current=true]{box-shadow:inset 3px 0 var(--teal)}.roomid{font-size:13px;font-weight:650;display:flex;align-items:center;gap:7px}.swatch{width:9px;height:9px;background:var(--fill);border:1px solid var(--edge);border-radius:2px;display:inline-block;flex-shrink:0}.office .when{font-size:11px;color:var(--muted);text-align:right}.office .when b{display:block;font-weight:600;color:var(--ink);font-size:12px}.empty{padding:16px;color:var(--muted);font-size:13px}.bottom{padding:12px 0 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:12px}.notice{padding:10px 13px;background:#eef7f0;border:1px solid #b4cec0;border-radius:6px;margin-bottom:12px;line-height:1.4;font-size:13px}.notice.error{background:#fff5eb;border-color:#dcbba3;color:#853916}.notice:empty{display:none}.printpages{display:none}.onlysr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+@media(max-width:970px){.floorinfo{gap:8px}.planhead{padding:10px}.panelname{font-size:13px}.stat{padding:11px}.grid{grid-template-columns:minmax(0,1fr) 242px;gap:10px}.viewport{min-height:320px}}
+@media(max-width:750px){.headerbar{min-height:58px}.actions{gap:5px}.actions .btn{font-size:12px;padding:7px 9px}.heading{align-items:center;flex-wrap:wrap;padding:10px 0;gap:6px 12px}.datebox input{font-size:13px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}.stat{padding:8px 10px}.stat b{font-size:23px}.grid{grid-template-columns:1fr}.viewport{height:auto;min-height:0;aspect-ratio:1.37}.stage{height:100%}.list{height:280px;flex:auto}.directoryhead h2{font-size:16px}.fileline{font-size:12px}.bottom{align-items:flex-start;flex-wrap:wrap}.mapfoot{padding:8px 11px}.brand{gap:6px}.planhead .panelname{display:none}}
+@page{size:landscape;margin:9mm}@media print{body{background:white}body>header,body>main{display:none}.printpages{display:block}.printpage{height:180mm;break-after:page;page-break-after:always;display:flex;flex-direction:column;align-items:stretch;overflow:hidden}.printpage:last-child{break-after:auto;page-break-after:auto}.printpage h2{font-size:16pt;margin:0}.printpage p{font-size:8.5pt;margin:2mm 0}.printpage .plan{flex:1;min-height:0}.printlegend{display:flex;gap:5mm;font-size:8pt}.printlegend span{display:flex;align-items:center;gap:1.2mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.room text{font-size:11.5px;stroke-width:3px}
+:root{/*PALETTE_CSS*/}
+.room:not(.dim):not(.none) polygon{fill-opacity:1}
+.sample-note{margin:0 0 16px;color:var(--muted);font-size:12px}
+.printpage .sample-note{font-size:8pt;margin:2mm 0 0;color:#394d51}
+@media(min-width:751px){.directory{contain:size;min-height:0}}
+@media print{html{background:white}}
+
+.selection-info{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;min-width:0}
+.plan-stamp{margin-left:auto;text-align:right;color:#42645f;font-size:clamp(21px,2.2vw,32px);font-weight:650;line-height:1.1;letter-spacing:-.045em;white-space:nowrap}
+.printfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:4mm;margin-top:2mm}
+.printfoot .plan-stamp{font-size:20pt}
+@media(max-width:580px){.actions .action-label{display:none}.actions .btn{min-width:36px}.brand{gap:8px}.brand svg{width:23px;height:23px}.mapfoot{align-items:flex-end}.selection-info{font-size:11px}.plan-stamp{font-size:20px}}
+/* Use the remaining window height for the drawing, after sizing the controls. */
+.mobile-view { display:none }
+@media screen {
+  html, body { overscroll-behavior:none }
+  body { height:100vh; height:100dvh; display:grid; grid-template-rows:auto minmax(0,1fr) }
+  main.shell {
+    margin:0 auto; width:100%; min-height:0;
+    display:flex; flex-direction:column;
+    padding-bottom:max(5px,env(safe-area-inset-bottom));
+  }
+  main.shell > :not(.grid) { flex:none }
+  .grid { flex:1 1 0; min-height:0; grid-template-rows:minmax(0,1fr) }
+  .grid > section { min-height:0; display:grid; grid-template-rows:auto minmax(0,1fr) auto }
+  .viewport { height:auto; min-height:0; aspect-ratio:auto; overscroll-behavior:contain }
+  .directory { min-height:0; contain:size }
+  .directory .list { flex:1 1 0; min-height:0; height:auto; overscroll-behavior:contain; scrollbar-gutter:stable }
+  .bottom { padding:6px 0 3px; align-items:center }
+  .sample-note { margin:0; padding-bottom:2px }
+  .notice { margin-bottom:6px; padding:6px 10px }
+}
+@media screen and (max-width:750px) {
+  .grid { grid-template-columns:minmax(0,1fr) }
+  .directory { display:none }
+  .schedule-view .grid > section { display:none }
+  .schedule-view .directory { display:flex }
+  .mobile-view { display:inline-flex; align-items:center; justify-content:center;
+    padding:5px 8px; min-height:30px; border:1px solid var(--line); border-radius:5px;
+    color:var(--teal); background:white; font-size:12px; font-weight:650 }
+  .bottom { gap:4px 8px }
+  .bottom #floorSummary { flex:1 }
+  .mapfoot { min-height:34px; padding:5px 10px }
+  .planhead { padding:5px 8px }
+}
+@media screen and (max-height:700px) {
+  .headerbar { min-height:48px }
+  .heading { padding:5px 0; gap:4px 10px }
+  .cards { gap:5px; margin-bottom:6px }
+  .stat { padding:5px 9px; row-gap:1px }
+  .stat b { font-size:22px }
+  .planhead { padding:5px 8px }
+  .mapfoot { padding:4px 9px; min-height:30px }
+  .directoryhead { padding:6px 10px }
+  .search { margin:0 10px 5px }
+  .listcols { padding:4px 10px }
+  .plan-stamp { font-size:20px }
+}
+@media screen and (max-width:380px) {
+  .shell { padding-inline:10px }
+  .brand h1 { font-size:19px }
+  .stat strong { font-size:12px }
+  .stat small { font-size:11px }
+  .stat { column-gap:4px }
+  .switch button { padding:4px 7px }
+  .controls .iconbtn { min-width:25px; padding-inline:5px }
+  .controls output { width:29px }
+  .planhead { gap:5px }
+  .mapfoot { flex-wrap:wrap; gap:2px 6px }
+  .selection-info { width:100% }
+  .bottom { display:grid; grid-template-columns:1fr auto }
+  .bottom #floorSummary { grid-column:1/-1 }
+  .mobile-view { justify-self:start }
+}
+
+@media screen and (max-height:480px) and (min-width:480px) {
+  .headerbar { min-height:40px }
+  .brand h1 { font-size:21px }
+  .actions .btn { min-height:30px; padding-block:4px }
+  .heading { padding:3px 0 }
+  .datebox input { padding-block:3px }
+  .cards { grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin-bottom:4px }
+  .stat { padding:4px 5px; gap:2px 3px }
+  .stat strong,.stat small { font-size:11px }
+  .stat b { font-size:17px }
+  .bottom { padding-block:2px }
+  .mobile-view { min-height:26px; padding:2px 6px }
+}
+@media screen and (max-width:750px) {
+  .search input,.datebox input { font-size:16px }
+}
+.notice-wrap { display:flex;align-items:center;gap:10px }
+.notice-wrap[hidden] { display:none }
+.notice-wrap .notice { flex:1;min-width:0;max-height:14dvh;overflow:auto;overscroll-behavior:contain }
+.notice-wrap .linkbtn { flex:none }
+.fileline { min-width:0 }
+#sourceFile { max-width:30vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap }
+.visit-source { display:block;font-size:.85em;color:#516465 }
+@media screen and (max-width:750px) {
+  .fileline:has(#sourceFile:not([hidden])) #totalOffices { display:none }
+  #sourceFile:not([hidden]) { display:block;max-width:34vw }
+}
+@media screen and (max-width:380px) {
+  .heading { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px }
+  .fileline { display:block;line-height:1.15 }
+  .fileline .divider { display:none }
+  #totalOffices { display:block;font-size:11px }
+  .datebox { gap:4px }
+  .datebox input { padding-inline:3px }
+  .notice-wrap .notice { max-height:9dvh }
+}
+@media screen and (min-width:480px) and (max-width:750px) and (max-height:440px) {
+  main.shell {
+    display:grid; column-gap:7px;
+    grid-template-columns:128px minmax(0,1fr);
+    grid-template-rows:auto auto minmax(0,1fr) auto auto;
+    grid-template-areas:"meta meta" "notice notice" "timeline workspace" "footer footer" "sample sample";
+  }
+  .heading { grid-area:meta }
+  .notice-wrap { grid-area:notice }
+  .cards { grid-area:timeline;grid-template-columns:1fr;grid-template-rows:repeat(4,minmax(0,1fr));margin:0;gap:3px }
+  .stat { padding:2px 4px }
+  .grid { grid-area:workspace }
+  .bottom { grid-area:footer }
+  #sampleNote { grid-area:sample }
+}
+@media (max-width:580px){.actions .ico{display:none}.actions .btn{padding-inline:6px}.headerbar{gap:5px}.actions{gap:3px}.brand{min-width:0;gap:4px}.brand h1{font-size:18px}}
+@media screen and (min-width:480px) and (max-height:360px){.headerbar{min-height:32px}.heading{padding-block:1px}#sampleNote{line-height:1.05}}
+#setupCompact{display:none}@media screen and (max-width:580px){#setupNote,#sampleDisclaimer{display:none}#setupCompact{display:inline}}
+@media screen and (max-width:580px){.headerbar{gap:5px}.actions .btn{white-space:normal;line-height:1.1}.actions #blankTemplate{max-width:83px}.actions #sample{max-width:71px}.brand h1{font-size:17px}.brand svg{width:19px}.actions{flex-shrink:0}}
+/*TOURCSS*/
+</style>
+</head><body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="uploadIcon" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4m-18 5 9 4 9-4"/></symbol>
+<symbol id="searchicon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></symbol>
+<symbol id="printicon" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H3V8h18v9h-4M7 14h10v7H7zM17 11h1"/></symbol>
+</defs></svg>
+<header><div class="shell headerbar"><div class="brand"><svg width="27" height="27" aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="#beeaca" stroke-width="1.8"><path d="M3 3h22v22H3zM3 14h11V3m0 22v-6h11M19 9h6"/><path d="M8 8h2v2H8z" fill="#beeaca" stroke="none"/></svg><h1>Office availability</h1></div><div class="actions"><button type="button" class="btn subtle" id="blankTemplate" title="Download a blank Excel workbook">Create a new template</button><button type="button" class="btn subtle" id="sample" title="Download the demo Excel workbook"><svg class="ico"><use href="#download"/></svg><span>Mock workbook</span></button><button class="btn primary" id="upload" title="Upload workbook" aria-label="Upload workbook"><svg class="ico"><use href="#uploadIcon"/></svg><span><span id="workbookAction">Upload</span><span class="action-label"> workbook</span></span></button><input type="file" id="file" accept=".xlsx" hidden></div></div></header>
+<main class="shell">
+<div class="heading"><div class="fileline"><span id="source">Mock schedule</span><span class="divider">/</span><span id="sourceFile" hidden></span><button type="button" id="resumeWorkbook" class="linkbtn" hidden>Reconnect</button><span id="totalOffices"></span></div><label class="datebox">As of <input type="date" id="asof" required></label></div>
+<div class="notice-wrap" id="noticeWrap" hidden><div class="notice" role="status" id="notice"></div><button class="linkbtn" id="dismissNotice" aria-label="Dismiss message">Dismiss</button></div>
+<div class="cards" aria-label="Availability timeline and filters" id="cards"></div>
+<div class="grid"><section class="panel"><div class="planhead"><div class="floorinfo"><span class="panelname"><svg class="ico"><use href="#layers"/></svg>Floorplan</span><div class="switch" aria-label="Choose floor"><button id="floorA" aria-pressed="true">Floor A</button><button id="floorB" aria-pressed="false">Floor B</button></div></div><div class="controls"><span class="map-key" aria-label="Diagonal stripes indicate tours. Plum indicates a sales hold."><i class="tour-key"></i>Tour <i class="plum-key"></i>Sales hold</span><button class="iconbtn" id="minus" aria-label="Zoom out">-</button><output id="zoom">100%</output><button class="iconbtn" id="plus" aria-label="Zoom in">+</button><button class="iconbtn" id="fit">Fit</button></div></div><div id="view" class="viewport" tabindex="0" aria-label="Scrollable floorplan"><div id="stage" class="stage"></div></div><div class="mapfoot"><div class="selection-info"><span id="detail" role="status">Select an office to see its availability.</span><button class="linkbtn" id="editTours" hidden>View tours</button><button class="linkbtn" id="deselect" hidden>Clear selection</button></div><button type="button" id="openTest" class="test-chip" aria-haspopup="dialog"><i class="swatch" aria-hidden="true"></i>Test square</button><span id="planStamp" class="plan-stamp">Sample floor plan</span></div></section>
+<aside class="panel directory" id="directory"><div class="directoryhead"><h2>Office schedule</h2><small id="count"></small></div><label class="search"><svg class="ico"><use href="#searchicon"/></svg><input id="search" type="search" aria-label="Find office on this floor" placeholder="Find office on this floor"></label><div class="listcols"><span>Office</span><span>Availability</span></div><div class="list" id="list"></div></aside></div>
+<div class="bottom"><span id="floorSummary"></span><button class="btn agenda-open" id="openAgenda">Daily tours</button><button class="mobile-view" id="mobileView" aria-expanded="false" aria-controls="directory">Office schedule</button><button class="linkbtn" id="print"><svg class="ico"><use href="#printicon"/></svg>Print both floors</button></div><p class="sample-note" id="sampleNote"><span id="sampleDisclaimer">Sample only. Office availability shown is for demonstration purposes.</span> <span id="setupNote">Create a new template for a blank schedule. Mock workbook downloads a filled example.</span> <span id="setupCompact">Sample only. Save in Excel, then link.</span></p></main><div class="printpages" id="printpages"></div>
+<dialog id="testDialog" aria-labelledby="testTitle"><div class="dialog-body">
+<div class="dialog-head"><h2 id="testTitle">Test square</h2><button type="button" class="btn" id="closeTest">Close</button></div>
+<p id="testGuide" class="form-note"></p>
+<div class="test-reading"><span id="testChip" class="test-chip"><i class="swatch" aria-hidden="true"></i><b id="testStatus"></b></span><div id="testDetail"></div></div>
+<p id="testParity" class="form-note"></p>
+<div class="test-actions"><button type="button" id="runChecks" class="btn affirmative">Run checks</button><output id="checkTotal" aria-live="polite"></output></div>
+<ul id="checkResults" hidden></ul>
+</div></dialog>
+<dialog id="agenda" aria-labelledby="agendaTitle"><div class="dialog-body">
+<div class="dialog-head"><h2 id="agendaTitle">Daily tours</h2><button class="btn" id="closeAgenda">Close</button></div>
+<div class="agenda-tools"><label>Tour date<input type="date" id="agendaDate" required></label><button class="btn" id="agendaToday">Today</button></div>
+<div id="agendaContents" aria-live="polite"></div><div class="dialog-actions"><button class="btn" id="exportSchedule">Download schedule</button><button class="btn affirmative" id="printAgenda">Print daily tours</button></div></div></dialog>
+<dialog id="tourEditor" aria-labelledby="tourTitle"><div class="dialog-body">
+<div class="dialog-head"><h2 id="tourTitle">Office tours</h2><button class="btn" id="closeTours">Close</button></div>
+<label>Office<select id="tourOffice"></select></label><div id="officeAppointments"></div>
+<p class="form-note">Edit appointments and sales holds on the Tours tab in Excel.</p></div></dialog>
+<script>/*ZIPLIB*/</script><script>
+const PLANS = /*PLANS*/;
+const OFFICE_COLORS = /*PALETTE_JSON*/;
+/*WORKBOOK*/
+/*TOURS*/
+/*TESTSQUARE*/
+/*APP*/
+/*LIVE*/
+</script></body></html>
